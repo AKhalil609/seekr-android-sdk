@@ -42,10 +42,15 @@ sealed interface SeekrContent {
     /**
      * An anime episode ([kitsuId] + [episode]) or an anime movie ([episode] == null), addressed by
      * Kitsu id. Sent as `kitsu_id` [+ `episode`].
+     *
+     * [imdb] is the same episode under IMDb, for contributions only: the upload stays filed under
+     * Kitsu and the server also answers that IMDb episode from it. Pass it only when the two are
+     * known to be the same video; it is ignored for lookups and for a movie ([episode] == null).
      */
     data class Anime(
         val kitsuId: Int,
         val episode: Int? = null,
+        val imdb: Episode? = null,
     ) : SeekrContent {
         init {
             require(kitsuId > 0) { "kitsuId must be positive" }

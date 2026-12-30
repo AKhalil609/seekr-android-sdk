@@ -250,7 +250,15 @@ class ContributionClient private constructor(
         }
         is SeekrContent.Anime ->
             if (content.episode == null) listOf("media_type" to "anime_movie", "kitsu_id" to content.kitsuId.toString())
-            else listOf("media_type" to "anime_episode", "kitsu_id" to content.kitsuId.toString(), "episode" to content.episode.toString())
+            else listOf("media_type" to "anime_episode", "kitsu_id" to content.kitsuId.toString(), "episode" to content.episode.toString()) +
+                imdbAlias(content.imdb)
+    }
+
+    /** The IMDb name of an anime episode: all three parameters or none. Specials (season 0) have none. */
+    private fun imdbAlias(imdb: SeekrContent.Episode?): List<Pair<String, String>> {
+        val show = imdb?.showImdbId
+        if (imdb == null || show == null || imdb.season < 1 || imdb.episode < 1) return emptyList()
+        return listOf("show_imdb_id" to show, "season" to imdb.season.toString(), "imdb_episode" to imdb.episode.toString())
     }
 
     // ---- wire models ----

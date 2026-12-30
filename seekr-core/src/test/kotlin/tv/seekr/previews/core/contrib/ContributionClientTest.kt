@@ -270,6 +270,20 @@ class ContributionClientTest {
     }
 
     @Test
+    fun `an anime episode also known under IMDb sends both names, except for specials`() {
+        val c = client(store = InMemoryInstallationStore().also { runBlocking { it.save("t") } }) { reply(it, 201, submissionBody) }
+        submit(c, SeekrContent.Anime(12, 1050, SeekrContent.Episode(showImdbId = "tt0388629", season = 21, episode = 159)))
+        submit(c, SeekrContent.Anime(12, 1, SeekrContent.Episode(showImdbId = "tt0388629", season = 0, episode = 3)))
+        val (both, special) = seen.map { it.request.url }
+        assertEquals(
+            listOf("anime_episode", "12", "1050", "tt0388629", "21", "159"),
+            listOf("media_type", "kitsu_id", "episode", "show_imdb_id", "season", "imdb_episode").map { both.queryParameter(it) },
+        )
+        assertNull(special.queryParameter("show_imdb_id"))
+        assertNull(special.queryParameter("imdb_episode"))
+    }
+
+    @Test
     fun `a duplicate is accepted with the flag and an undecodable needed is dropped`() {
         val c = client(store = InMemoryInstallationStore().also { runBlocking { it.save("t") } }) {
             reply(it, 200, """{"id":"i","status":"promoted","job_status":"promoted","duplicate":true,"needed":"AAAAAAAAAAAA","reject_code":null}""")

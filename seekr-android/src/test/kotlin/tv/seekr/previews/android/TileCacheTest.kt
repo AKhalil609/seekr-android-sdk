@@ -44,7 +44,8 @@ class TileCacheTest {
         val root = tempDir()
         val movie = SeekrContent.Movie(imdbId = "tt0133093")
         val episode = SeekrContent.Episode(showImdbId = "tt0903747", season = 2, episode = 7)
-        val anime = SeekrContent.Anime(kitsuId = 7442, episode = 3)
+        val anime =
+            SeekrContent.Anime(kitsuId = 7442, episode = 3, imdb = SeekrContent.Episode(showImdbId = "tt2560140", season = 1, episode = 3))
         cache(root).apply {
             put(FP, FileMeta(movie, 1_000), 1, 10_000, fakeJpeg())
             put(FP2, FileMeta(episode, 2_000), 1, 10_000, fakeJpeg())
