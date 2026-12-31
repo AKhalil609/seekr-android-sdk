@@ -188,6 +188,12 @@ internal class TileCache(
                 p["kind"] = "anime"
                 p["kitsu_id"] = c.kitsuId.toString()
                 c.episode?.let { p["episode"] = it.toString() }
+                val imdb = c.imdb
+                imdb?.showImdbId?.let { show ->
+                    p["show_imdb_id"] = show
+                    p["season"] = imdb.season.toString()
+                    p["imdb_episode"] = imdb.episode.toString()
+                }
             }
         }
         val tmp = File(d, "meta.tmp")
@@ -212,7 +218,17 @@ internal class TileCache(
                     p.getProperty("season").toInt(),
                     p.getProperty("episode").toInt(),
                 )
-                "anime" -> SeekrContent.Anime(p.getProperty("kitsu_id").toInt(), p.getProperty("episode")?.toInt())
+                "anime" -> SeekrContent.Anime(
+                    p.getProperty("kitsu_id").toInt(),
+                    p.getProperty("episode")?.toInt(),
+                    p.getProperty("imdb_episode")?.let { imdbEpisode ->
+                        SeekrContent.Episode(
+                            showImdbId = p.getProperty("show_imdb_id"),
+                            season = p.getProperty("season").toInt(),
+                            episode = imdbEpisode.toInt(),
+                        )
+                    },
+                )
                 else -> return null
             }
             StoredMeta(

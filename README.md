@@ -37,7 +37,7 @@ path) or run on non-Android JVM.
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("tv.seekr:seekr-android:0.6.0")
+    implementation("tv.seekr:seekr-android:0.7.0")
 }
 ```
 
